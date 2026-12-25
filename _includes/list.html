@@ -1,0 +1,4 @@
+{% assign sorted = site.essays | sort: "date" | reverse %}
+<ul class="list">{% for e in sorted %}
+<li><a href="{{ e.url | remove_first: '/' }}"><h2>{{ e.title }}</h2><p>{{ e.description }}</p><span>{{ e.date | date: "%B %Y" }}</span></a></li>{% endfor %}
+</ul>

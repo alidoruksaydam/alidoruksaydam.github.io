@@ -1,0 +1,10 @@
+---
+layout: default
+---
+<article class="read">
+<h1>{{ page.title }}</h1>
+{% assign words = content | strip_html | number_of_words %}
+<p class="meta">{{ page.date | date: "%B %Y" }}, {{ words | divided_by: 220 | plus: 1 }} min read</p>
+{{ content }}
+<p class="back"><a href="../essays.html">All essays</a></p>
+</article>

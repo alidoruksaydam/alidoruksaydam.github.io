@@ -1,0 +1,12 @@
+title: Ali Doruk Saydam
+description: Essays and projects by Ali Doruk Saydam.
+linkedin: https://www.linkedin.com/in/ali-doruk-saydam-33a6a4335/
+markdown: kramdown
+collections:
+  essays:
+    output: true
+    permalink: /essays/:name.html
+defaults:
+  - scope: {path: "", type: essays}
+    values: {layout: essay}
+exclude: [README.md]

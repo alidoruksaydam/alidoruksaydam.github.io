@@ -1,0 +1,29 @@
+{%- assign parts = page.url | split: "/" -%}
+{%- if parts.size > 2 %}{% assign root = "../" %}{% else %}{% assign root = "" %}{% endif -%}
+{%- if page.layout == "essay" %}{% assign here = "Essays" %}{% else %}{% assign here = page.title %}{% endif -%}
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: 'en' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+{% if page.home %}<meta name="claude:search" content="A minimal personal website in white and pale tints. Three large buttons on the home page lead to projects, a personal statement and essays. Also known as a portfolio, blog or essay site.">{% endif %}
+<meta name="description" content="{{ page.description | default: site.description | escape }}">
+<meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+<meta property="og:description" content="{{ page.description | default: site.description | escape }}">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="{{ root }}assets/style.css">
+</head>
+<body>
+<header class="band">
+<a class="me" href="{{ root }}index.html">{{ site.title }}</a>
+<nav>
+<a href="{{ root }}projects.html"{% if here == "Projects" %} aria-current="page"{% endif %}>Projects</a>
+<a href="{{ root }}statement.html"{% if here == "Personal statement" %} aria-current="page"{% endif %}>Personal statement</a>
+<a href="{{ root }}essays.html"{% if here == "Essays" %} aria-current="page"{% endif %}>Essays</a>
+</nav>
+</header>
+<main class="band">{{ content }}</main>
+<footer class="band"><span>{{ site.title }}</span><a href="{{ site.linkedin }}">LinkedIn</a></footer>
+</body>
+</html>
